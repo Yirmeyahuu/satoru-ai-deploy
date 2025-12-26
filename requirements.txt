@@ -1,0 +1,9 @@
+fastapi
+torch
+transformers
+sentencepiece
+pydantic
+pydantic-settings
+uvicorn[standard]
+python-dotenv
+accelerate

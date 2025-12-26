@@ -1,0 +1,32 @@
+FROM python:3.10-slim
+
+WORKDIR /app
+
+RUN apt-get update && apt-get install -y \
+    build-essential \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+COPY src/ ./src/
+
+RUN mkdir -p /app/model_cache
+
+EXPOSE 7860
+
+ENV PYTHONPATH=/app/src
+ENV APP_HOST=0.0.0.0
+ENV APP_PORT=7860
+ENV APP_ENV=production
+ENV MODEL_CACHE_DIR=/app/model_cache
+ENV DEFAULT_SUMMARIZATION_MODEL=facebook/bart-large-cnn
+ENV DEFAULT_QA_MODEL=deepset/roberta-base-squad2
+ENV MAX_LENGTH=512
+ENV MIN_LENGTH=30
+ENV API_PREFIX=/api/v1
+ENV CORS_ORIGINS=*
+
+CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "7860"]
