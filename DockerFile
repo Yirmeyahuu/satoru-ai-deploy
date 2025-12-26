@@ -21,5 +21,5 @@ ENV PYTHONPATH=/app/src
 ENV APP_HOST=0.0.0.0
 ENV APP_PORT=7860
 
-# Use app.py which imports from main.py
-CMD ["python", "app.py"]
+# Use uvicorn directly to run the app
+CMD ["uvicorn", "app:app", "--host", "0.0.0.0", "--port", "7860"]
